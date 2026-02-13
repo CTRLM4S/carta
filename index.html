@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragmentos - Una Despedida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background: #d4cfc3; /* Color un poco más sobrio */
+        }
+        .font-handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Film Grain Effect */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Vignette effect */
+        .vignette {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.2) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Rain Drop Animation */
+        .rain-drop {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            width: 1px;
+            height: 60px;
+            top: -100px;
+            pointer-events: none;
+            animation: rain-fall linear infinite;
+        }
+
+        @keyframes rain-fall {
+            to { transform: translateY(110vh); }
+        }
+
+        /* Envelope Styles */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 20;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            background: #c2b280;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            border: 1px solid #b3a270;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            z-index: 2;
+            border-top: 100px solid transparent;
+            border-left: 160px solid #dcd0a8;
+            border-right: 160px solid #dcd0a8;
+            border-bottom: 100px solid #dcd0a8;
+            bottom: 0;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 115px solid #b3a270;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 3;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .letter-mini {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 300px;
+            height: 180px;
+            background: #fffdfa;
+            z-index: 1;
+            transition: transform 0.7s ease-in-out;
+            padding: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .envelope.open .letter-mini {
+            transform: translateY(-130px);
+        }
+
+        /* Leaf Animation */
+        .leaf {
+            position: absolute;
+            border-radius: 50% 0 50% 0;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: leaf-fall linear infinite;
+        }
+
+        @keyframes leaf-fall {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(30px); }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(-30px); }
+        }
+
+        .paper-texture {
+            background-color: #fffdfa;
+            background-image: 
+                url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+
+        .wax-seal {
+            width: 48px;
+            height: 48px;
+            background: #5a1818;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #4a1414;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="min-h-screen flex items-center justify-center">
+    <div class="vignette"></div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
